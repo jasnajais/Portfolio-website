@@ -1,232 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jasna Jaison - Software Engineer</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Crect x='5' y='2' width='3' height='1' fill='%234df8e8'/%3E%3Crect x='7' y='3' width='1' height='4' fill='%234df8e8'/%3E%3Crect x='2' y='5' width='1' height='2' fill='%234df8e8'/%3E%3Crect x='3' y='7' width='4' height='1' fill='%234df8e8'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/assets/logo-2XyhuaY3.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#011627" />
+
+  <title>Jasna Jaison - Software Engineer</title>
+  <meta name="title" content="Jasna Jaison - Software Engineer" />
+  <meta name="description"
+    content="Portfolio of Jasna Jaison, a Software Engineer & AI Enthusiast from Kochi, Kerala. Explore projects in full-stack web development, Python, Flask, Machine Learning, and Flutter." />
+  <meta name="keywords"
+    content="Jasna Jaison, Software Engineer, AI Enthusiast, Full-Stack Developer, MERN Stack, Python, Flask, React, Node.js, Flutter, Kochi, Kerala, Portfolio" />
+  <meta name="author" content="Jasna Jaison" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://jasnajaison.me/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Jasna Jaison" />
+  <meta property="og:url" content="https://jasnajaison.me/" />
+  <meta property="og:title" content="Jasna Jaison - Software Engineer" />
+  <meta property="og:description"
+    content="Portfolio of Jasna Jaison, a Software Engineer & AI Enthusiast from Kochi, Kerala. Explore projects in full-stack web development, Python, Flask, Machine Learning, and Flutter." />
+  <meta property="og:image" content="https://jasnajaison.me/jasna-jaison-profile-picture.png" />
+
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://jasnajaison.me/" />
+  <meta property="twitter:title" content="Jasna Jaison - Software Engineer" />
+  <meta property="twitter:description"
+    content="Portfolio of Jasna Jaison, a Software Engineer & AI Enthusiast from Kochi, Kerala. Explore projects in full-stack web development, Python, Flask, Machine Learning, and Flutter." />
+  <meta property="twitter:image" content="https://jasnajaison.me/jasna-jaison-profile-picture.png" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://jasnajaison.me/#person",
+          "name": "Jasna Jaison",
+          "url": "https://jasnajaison.me/",
+          "image": "https://jasnajaison.me/jasna-jaison-profile-picture.png",
+          "email": "mailto:jasnajaison456@gmail.com",
+          "jobTitle": "Software Engineer",
+          "description": "Software Engineer & AI Enthusiast building scalable web applications, real-time systems, and AI/ML solutions.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Kochi",
+            "addressRegion": "Kerala",
+            "addressCountry": "IN"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Nirmala College of Arts and Science, Calicut University"
+          },
+          "knowsAbout": [
+            "Python",
+            "JavaScript",
+            "React",
+            "Node.js",
+            "Express.js",
+            "Flask",
+            "MongoDB",
+            "PostgreSQL",
+            "MySQL",
+            "Flutter",
+            "Socket.io",
+            "Machine Learning",
+            "Artificial Intelligence"
+          ],
+          "sameAs": [
+            "https://github.com/jasnajais",
+            "https://www.linkedin.com/in/jasna-jaison-46a98b2aa",
+            "https://g.dev/jasnajaison"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://jasnajaison.me/#website",
+          "url": "https://jasnajaison.me/",
+          "name": "Jasna Jaison - Software Engineer",
+          "publisher": {
+            "@id": "https://jasnajaison.me/#person"
+          }
+        }
+      ]
+    }
+  </script>
+  <script type="module" crossorigin src="/assets/index-DC_Wsw2i.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BlZZuE2I.css">
 </head>
+
 <body>
-    <canvas id="bg"></canvas>
-
-    <nav class="navbar">
-        <a href="#home" class="logo">
-            <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" shape-rendering="crispEdges">
-                <rect x="5" y="2" width="3" height="1" fill="#4df8e8"/>
-                <rect x="7" y="3" width="1" height="4" fill="#4df8e8"/>
-                <rect x="2" y="5" width="1" height="2" fill="#4df8e8"/>
-                <rect x="3" y="7" width="4" height="1" fill="#4df8e8"/>
-            </svg>
-            <span class="logo-text">Jasna</span>
-        </a>
-        <div class="menu-toggle" id="mobile-menu">
-            <i class="fas fa-bars"></i>
-        </div>
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-        </ul>
-    </nav>
-
-    <main class="container">
-        <header id="home" class="hero fade-in">
-            <div class="profile-pic-container">
-                <img src="jasna-jaison-profile-picture.png" alt="Jasna Jaison" class="profile-pic">
-            </div>
-            <h1 class="glitch" data-text="Jasna Jaison">I'm Jasna Jaison</h1>
-            <p class="subtitle">Full-Stack Software Engineer & AI Enthusiast</p>
-            <p class="brief-bio">Building scalable web applications and intelligent systems.</p>
-            <div class="social-icons">
-                <a href="https://github.com/jasnajais" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/jasna-jaison/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            </div>
-        </header>
-
-        <section id="about" class="section fade-in">
-            <div class="section-header">
-                <h2>About Me</h2>
-                <div class="line"></div>
-            </div>
-            <div class="about-content text-block card">
-                <p>I’m a Full-Stack developer with a strong interest in building modern web applications and real-time systems. I enjoy creating responsive and user-friendly interfaces using technologies like HTML, CSS, Bootstrap, JavaScript, React, Node.js, and MongoDB.</p>
-                <p>I’ve worked on projects including a real-time chat application using Socket.IO and responsive landing pages inspired by modern platforms. I’m continuously improving my skills in frontend and backend development while exploring new technologies.</p>
-                <p>My goal is to grow as a software developer, contribute to impactful projects, and build innovative digital products.</p>
-            </div>
-        </section>
-
-        <section id="skills" class="section fade-in">
-            <div class="section-header">
-                <h2>Technical Arsenal</h2>
-                <div class="line"></div>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Languages</h3>
-                    <div class="tags">
-                        <span>Python</span><span>JavaScript</span><span>Java</span><span>C</span><span>HTML5</span><span>CSS3</span><span>PHP</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Frameworks & Libraries</h3>
-                    <div class="tags">
-                        <span>React</span><span>Node.js</span><span>Express</span><span>Bootstrap</span><span>Socket.io</span><span>Flutter</span><span>Flask</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Tools & Databases</h3>
-                    <div class="tags">
-                        <span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Git</span><span>GitHub</span><span>Vercel</span><span>VSCode</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Core Competencies</h3>
-                    <div class="tags">
-                        <span>Machine Learning</span><span>AI Integration</span><span>Data Analysis</span><span>Problem Solving</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <section id="experience" class="section fade-in">
-            <div class="section-header">
-                <h2>Experience & Education</h2>
-                <div class="line"></div>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-date">Internship</div>
-                    <div class="timeline-content card">
-                        <h3>MERN Stack Intern</h3>
-                        <h4 class="company">ICT Academy of Kerala</h4>
-                        <p>Engaged in full-stack web development training, building practical projects with MongoDB, Express, React, and Node.js.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-date">Internship</div>
-                    <div class="timeline-content card">
-                        <h3>Web Developer Intern</h3>
-                        <h4 class="company">LinkUrCodes</h4>
-                        <p>Worked on developing and maintaining web applications using React, Bootstrap, and Flutter in a fast-paced environment.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-date">2023 - 2026</div>
-                    <div class="timeline-content card">
-                        <h3>Bachelor of Computer Applications</h3>
-                        <h4 class="company">Nirmala College of Arts and Science, Calicut University</h4>
-                        <p>Addon: Machine Learning and Artificial Intelligence.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="section fade-in">
-            <div class="section-header">
-                <h2>Featured Projects</h2>
-                <div class="line"></div>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card card">
-                    <div class="project-header">
-                        <i class="far fa-folder-open folder-icon"></i>
-                        <div class="project-links">
-                            <!-- Add your GitHub repo link here -->
-                            <a href="https://github.com/jasnajais/loan_assistantAi" target="_blank" title="GitHub Repository"><i class="fab fa-github"></i></a>
-                            <!-- Add your Live project link here -->
-                            
-                        </div>
-                    </div>
-                    <h3>Loan Assistant AI Application</h3>
-                    <p>An intelligent loan assistant application using machine learning algorithms. Provides personalized loan recommendations and financial advice based on user data.</p>
-                    <div class="tags project-tags">
-                        <span>Python</span><span>Flask</span><span>Machine Learning</span>
-                    </div>
-                </div>
-                
-                <div class="project-card card">
-                    <div class="project-header">
-                        <i class="far fa-folder-open folder-icon"></i>
-                        <div class="project-links">
-                            <!-- Add your GitHub repo link here -->
-                            <a href="https://github.com/jasnajais/RealtimeChat" target="_blank" title="GitHub Repository"><i class="fab fa-github"></i></a>
-                            <!-- Add your Live project link here -->
-                            <a href="https://realtime-chat-w7a3.vercel.app/" target="_blank" title="Live Project"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3>Real-Time Chat Application</h3>
-                    <p>A real-time chat platform supporting instant messaging for seamless communication with robust underlying architecture.</p>
-                    <div class="tags project-tags">
-                        <span>Node.js</span><span>Socket.io</span><span>Vanilla JS</span>
-                    </div>
-                </div>
-
-                <div class="project-card card">
-                    <div class="project-header">
-                        <i class="far fa-folder-open folder-icon"></i>
-                        <div class="project-links">
-                            <!-- Add your GitHub repo link here -->
-                            <a href="https://github.com/jasnajais/Hostel_Complaint_Mangement" target="_blank" title="GitHub Repository"><i class="fab fa-github"></i></a>
-                            <!-- Add your Live project link here -->
-                            <a href="https://hostel-complaint-mangement.vercel.app/" target="_blank" title="Live Project"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3>Hostel Complaint Management System</h3>
-                    <p>A full-stack MERN web application designed to digitize, track, and resolve residential student complaints in university hostels.</p>
-                    <div class="tags project-tags">
-                        <span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="achievements" class="section fade-in">
-            <div class="section-header">
-                <h2>Achievements & Certifications</h2>
-                <div class="line"></div>
-            </div>
-            <div class="achievements-grid">
-                <div class="card basic-card">
-                    <h3><i class="fas fa-trophy highlight"></i> Hackathon</h3>
-                    <p>Participated in an inter-college hackathon and <strong>won 2nd Prize</strong>. Engaged in multiple web-design competitions.</p>
-                </div>
-                <div class="card basic-card">
-                    <h3><i class="fas fa-certificate highlight"></i> Certifications</h3>
-                    <ul class="cert-list">
-                        <li>Foundations of Cybersecurity (Google)</li>
-                        <li>Software Engineering (IBM)</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <footer class="footer">
-            <p>&copy; 2026 JASNA JAISON - ALL RIGHTS RESERVED</p>
-        </footer>
+  <div id="root"></div>
+  <noscript>
+    <main>
+      <h1>Jasna Jaison - Software Engineer &amp; AI Enthusiast</h1>
+      <p>Portfolio of Jasna Jaison, a Software Engineer from Kochi, Kerala, India. Building scalable web applications, real-time systems, and AI/ML-integrated solutions.</p>
+      <h2>Featured Projects</h2>
+      <ul>
+        <li><a href="https://github.com/jasnajais/loan_assistantAi">Loan Assistant AI</a> - Python, Flask, and Machine Learning loan eligibility assistant.</li>
+        <li><a href="https://github.com/jasnajais/RealtimeChat">Real-Time Chat</a> - Node.js, Socket.io, and JavaScript real-time messaging app.</li>
+        <li><a href="https://github.com/jasnajais/Hostel_Complaint_Mangement">Hostel Complaint System</a> - Full-stack MERN application for university hostel complaints.</li>
+        <li><a href="https://github.com/jasnajais/Warranty_Vault">Warranty Vault</a> - Receipt and warranty expiration tracker.</li>
+      </ul>
+      <h2>Contact &amp; Links</h2>
+      <ul>
+        <li><a href="mailto:jasnajaison456@gmail.com">Email: jasnajaison456@gmail.com</a></li>
+        <li><a href="https://github.com/jasnajais">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jasna-jaison-46a98b2aa">LinkedIn</a></li>
+        <li><a href="https://g.dev/jasnajaison">Google Developer Profile</a></li>
+      </ul>
     </main>
-
-    <!-- Three.js Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="main.js"></script>
-    <script>
-        // Mobile Menu Toggle
-        const menuToggle = document.querySelector('#mobile-menu');
-        const navLinks = document.querySelector('#nav-links');
-        
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-
-        // Close menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
-    </script>
+  </noscript>
 </body>
+
 </html>

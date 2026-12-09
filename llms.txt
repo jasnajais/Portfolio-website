@@ -1,11 +1,19 @@
-# Jasna Jaison - Software Engineer & Full Stack Developer
-URL : https://jasnajaison.me
-Tech Stack: React, Node.js, Express, Python, WebSockets
+# Jasna Jaison - Software Engineer
+URL: https://jasnajaison.me
+Email: jasnajaison456@gmail.com
+Location: Kochi, Kerala, India
+Tech Stack: Python, JavaScript, React, Node.js, Express, Flask, MongoDB, PostgreSQL, MySQL, Flutter, Socket.io, Machine Learning
 
 ## Professional Summary
-Software Engineer and Full-Stack Developer building high-performance communication engines, interactive operational dashboards, and AI-integrated web applications using React, Node.js, and Python.
+Software Engineer & AI Enthusiast building scalable web applications, real-time communication systems, and AI/ML-integrated solutions using React, Node.js, Python, and Flask.
 
-## Core Assets
-- LinkedIn: in/jasna-jaison-46a98b2aa
+## Featured Projects
+- Loan Assistant AI: https://github.com/jasnajais/loan_assistantAi
+- Real-Time Chat: https://github.com/jasnajais/RealtimeChat
+- Hostel Complaint System: https://github.com/jasnajais/Hostel_Complaint_Mangement
+- Warranty Vault: https://github.com/jasnajais/Warranty_Vault
+
+## Core Profiles
 - GitHub: https://github.com/jasnajais
-- Google Developer Member: https://g.dev/jasnajaison
+- LinkedIn: https://www.linkedin.com/in/jasna-jaison-46a98b2aa
+- Google Developer Profile: https://g.dev/jasnajaison
