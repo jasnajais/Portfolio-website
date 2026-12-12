@@ -5,23 +5,14 @@ import { Services } from './components/Services';
 import { ProjectsShowcase } from './components/ProjectsShowcase';
 import { SkillsSection } from './components/SkillsSection';
 import { Contact } from './components/Contact';
-import { HackerTerminal } from './components/HackerTerminal';
 import { CustomCursor } from './components/CustomCursor';
 import { BreakSiteMode } from './components/BreakSiteMode';
-
-// Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A
-const KONAMI_CODE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+import { MusicToggle } from './components/MusicToggle';
 
 function App() {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [terminalOpen, setTerminalOpen] = useState(false);
-  const [konamiIndex, setKonamiIndex] = useState(0);
-  const [showHint, setShowHint] = useState(false);
-  const [showTerminalHint, setShowTerminalHint] = useState(false);
-  const [terminalHintDismissed, setTerminalHintDismissed] = useState(false);
-  const [atBottom, setAtBottom] = useState(false);
 
   useEffect(() => {
     // Simulate loading
@@ -43,39 +34,14 @@ function App() {
     return () => clearInterval(interval);
   }, []);
 
-  // Close menu on scroll and track if at bottom
+  // Close menu on scroll
   useEffect(() => {
     const handleScroll = () => {
       setMenuOpen(false);
-      const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-      setAtBottom(scrollPercent > 90);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // Show terminal hint after scrolling past 40% of page
-  useEffect(() => {
-    if (loading || terminalHintDismissed) return;
-    
-    const handleScrollHint = () => {
-      const scrollY = window.scrollY;
-      const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = (scrollY / documentHeight) * 100;
-      
-      if (scrollPercent > 40 && !showTerminalHint && !terminalHintDismissed) {
-        setShowTerminalHint(true);
-        // Auto-hide after 6 seconds
-        setTimeout(() => {
-          setShowTerminalHint(false);
-          setTerminalHintDismissed(true);
-        }, 6000);
-      }
-    };
-    
-    window.addEventListener('scroll', handleScrollHint);
-    return () => window.removeEventListener('scroll', handleScrollHint);
-  }, [loading, showTerminalHint, terminalHintDismissed]);
 
   // Prevent body scroll when menu is open
   useEffect(() => {
@@ -85,34 +51,6 @@ function App() {
       document.body.style.overflow = 'unset';
     }
   }, [menuOpen]);
-
-  // Konami Code Easter Egg Listener
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.code === KONAMI_CODE[konamiIndex]) {
-        const newIndex = konamiIndex + 1;
-        setKonamiIndex(newIndex);
-        
-        // Show hint after first few correct keys
-        if (newIndex >= 3 && newIndex < KONAMI_CODE.length) {
-          setShowHint(true);
-        }
-        
-        // Complete sequence
-        if (newIndex === KONAMI_CODE.length) {
-          setTerminalOpen(true);
-          setKonamiIndex(0);
-          setShowHint(false);
-        }
-      } else {
-        setKonamiIndex(0);
-        setShowHint(false);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [konamiIndex]);
 
   const navItems = ['home', 'services', 'projects', 'skills', 'contact'];
 
@@ -444,85 +382,8 @@ function App() {
         </div>
       </div>
 
-      {/* Konami Code Hint */}
-      <AnimatePresence>
-        {showHint && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 font-pixel text-xs text-night-owl-cyan bg-night-owl-bg-darker brutal-border px-4 py-2"
-          >
-            <motion.span animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 0.5, repeat: Infinity }}>
-              🎮 Keep going... {konamiIndex}/{KONAMI_CODE.length}
-            </motion.span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Secret Terminal Button (subtle) */}
-      <motion.button
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ 
-          opacity: loading ? 0 : (showTerminalHint || atBottom ? 1 : 0.4), 
-          x: loading ? 20 : 0,
-          scale: showTerminalHint ? 1.05 : 1
-        }}
-        whileHover={{ opacity: 1, scale: 1.05, x: -5 }}
-        transition={{ duration: 0.3 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setTerminalOpen(true)}
-        className="fixed bottom-4 right-4 z-40 font-mono text-[10px] text-night-owl-cyan/70 hover:text-night-owl-bg hover:bg-night-owl-cyan border border-night-owl-cyan/30 hover:border-night-owl-cyan bg-night-owl-bg-darker/50 px-2 py-1.5 transition-all group backdrop-blur-sm"
-        title="Open hacker terminal! (or try Konami Code: ↑↑↓↓←→←→BA)"
-      >
-        <span className="flex items-center gap-1.5">
-          <span className="text-night-owl-green/70 group-hover:text-night-owl-bg">$</span>
-          <span>terminal</span>
-          <motion.span
-            animate={{ opacity: [0.7, 0] }}
-            transition={{ duration: 0.8, repeat: Infinity }}
-          >
-            _
-          </motion.span>
-        </span>
-      </motion.button>
-
-      {/* Terminal Hint Dialog - shows after scroll */}
-      <AnimatePresence>
-        {showTerminalHint && !terminalOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            className="fixed bottom-16 right-4 z-40"
-          >
-            <motion.div 
-              animate={{ opacity: [0.7, 1, 0.7] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="bg-night-owl-bg-darker/90 backdrop-blur-sm border border-night-owl-cyan/30 px-3 py-2 rounded-sm shadow-lg cursor-pointer"
-              onClick={() => {
-                setTerminalOpen(true);
-                setShowTerminalHint(false);
-                setTerminalHintDismissed(true);
-              }}
-            >
-              {/* Small arrow pointing down */}
-              <div className="absolute -bottom-2 right-6 w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[6px] border-t-night-owl-cyan/30" />
-              
-              <p className="font-mono text-[10px] text-night-owl-cyan/90 flex items-center gap-1.5">
-                <span>🤫</span>
-                <span className="italic">psst... there's a secret here</span>
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Hacker Terminal Easter Egg */}
-      <HackerTerminal 
-        isOpen={terminalOpen} 
-        onClose={() => setTerminalOpen(false)} 
-      />
+      {/* Background Music Toggle */}
+      <MusicToggle isLoading={loading} />
 
       {/* Custom Gaming Cursor */}
       <CustomCursor />
