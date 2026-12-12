@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { FaMusic, FaVolumeMute } from 'react-icons/fa';
 
@@ -7,12 +7,19 @@ const SEGMENT_END = 3 * 60 + 23; // 3:23 -> 203s
 
 /**
  * Floating retro pixel-style background music toggle in the bottom-right corner.
- * Loops /music.mp3 from 2:46 to 3:23 until toggled off.
+ * Loops /music.mp3 strictly between 2:46 and 3:23 and pauses when minimized or hidden.
  */
 export function MusicToggle({ isLoading }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [missingAudio, setMissingAudio] = useState(false);
   const audioRef = useRef(null);
+
+  const ensureInSegment = useCallback((audio) => {
+    if (!audio) return;
+    if (audio.currentTime < SEGMENT_START || audio.currentTime >= SEGMENT_END) {
+      audio.currentTime = SEGMENT_START;
+    }
+  }, []);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -20,36 +27,123 @@ export function MusicToggle({ isLoading }) {
     }
   }, []);
 
+  // Pause automatically when user minimizes the browser/app or switches tabs
+  useEffect(() => {
+    const pauseIfHidden = () => {
+      const audio = audioRef.current;
+      if (document.hidden && audio && !audio.paused) {
+        audio.pause();
+      }
+    };
+
+    const handlePageHide = () => {
+      const audio = audioRef.current;
+      if (audio && !audio.paused) {
+        audio.pause();
+      }
+    };
+
+    document.addEventListener('visibilitychange', pauseIfHidden);
+    window.addEventListener('pagehide', handlePageHide);
+
+    return () => {
+      document.removeEventListener('visibilitychange', pauseIfHidden);
+      window.removeEventListener('pagehide', handlePageHide);
+    };
+  }, []);
+
+  // Configure browser/OS media notification metadata and enforce 2:46-3:23 bounds
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+
+    if (typeof window !== 'undefined' && 'MediaMetadata' in window) {
+      navigator.mediaSession.metadata = new window.MediaMetadata({
+        title: 'Jasna Jaison',
+        artist: 'Software Engineer',
+        album: 'Portfolio',
+        artwork: [
+          {
+            src: '/jasna-jaison-profile-picture.png',
+            sizes: '512x512',
+            type: 'image/png',
+          },
+        ],
+      });
+    }
+
+    const handlePlayAction = async () => {
+      const audio = audioRef.current;
+      if (!audio || document.hidden) return;
+      ensureInSegment(audio);
+      try {
+        await audio.play();
+        ensureInSegment(audio);
+      } catch {
+        setIsPlaying(false);
+      }
+    };
+
+    const handlePauseAction = () => {
+      audioRef.current?.pause();
+    };
+
+    const handleSeekTo = (details) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      const target = details?.seekTime;
+      if (typeof target === 'number' && target >= SEGMENT_START && target < SEGMENT_END) {
+        audio.currentTime = target;
+      } else {
+        audio.currentTime = SEGMENT_START;
+      }
+    };
+
+    const handleSeekReset = () => {
+      if (audioRef.current) {
+        audioRef.current.currentTime = SEGMENT_START;
+      }
+    };
+
+    try {
+      navigator.mediaSession.setActionHandler('play', handlePlayAction);
+      navigator.mediaSession.setActionHandler('pause', handlePauseAction);
+      navigator.mediaSession.setActionHandler('seekto', handleSeekTo);
+      navigator.mediaSession.setActionHandler('seekbackward', handleSeekReset);
+      navigator.mediaSession.setActionHandler('seekforward', handleSeekReset);
+    } catch {
+      // Ignore unsupported media session actions
+    }
+  }, [ensureInSegment]);
+
+  useEffect(() => {
+    if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
+      navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
+    }
+  }, [isPlaying]);
+
   useEffect(() => {
     if (!missingAudio) return;
     const timer = setTimeout(() => setMissingAudio(false), 3500);
     return () => clearTimeout(timer);
   }, [missingAudio]);
 
-  const ensureInSegment = (audio) => {
-    if (audio.currentTime < SEGMENT_START || audio.currentTime >= SEGMENT_END) {
-      audio.currentTime = SEGMENT_START;
-    }
-  };
-
   const handleLoadedMetadata = () => {
-    const audio = audioRef.current;
-    if (audio) {
-      ensureInSegment(audio);
-    }
+    ensureInSegment(audioRef.current);
   };
 
   const handleTimeUpdate = () => {
-    const audio = audioRef.current;
-    if (audio && audio.currentTime >= SEGMENT_END) {
-      audio.currentTime = SEGMENT_START;
-    }
+    ensureInSegment(audioRef.current);
+  };
+
+  const handleSeeking = () => {
+    ensureInSegment(audioRef.current);
   };
 
   const handleEnded = async () => {
     const audio = audioRef.current;
     if (!audio) return;
     audio.currentTime = SEGMENT_START;
+    if (document.hidden) return;
     try {
       await audio.play();
     } catch {
@@ -87,6 +181,8 @@ export function MusicToggle({ isLoading }) {
         preload="auto"
         onLoadedMetadata={handleLoadedMetadata}
         onTimeUpdate={handleTimeUpdate}
+        onSeeking={handleSeeking}
+        onSeeked={handleSeeking}
         onEnded={handleEnded}
         onPlay={() => {
           setIsPlaying(true);
