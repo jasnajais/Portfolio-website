@@ -8,7 +8,7 @@ export const profileData = {
 
     social: {
         github: 'https://github.com/jasnajais',
-        linkedin: 'https://www.linkedin.com/in/jasna-jaison-46a98b2aa',
+        linkedin: 'https://www.linkedin.com/in/jasna-jaison/',
         email: 'mailto:jasnajaison456@gmail.com',
         gdev: 'https://g.dev/jasnajaison',
     },
